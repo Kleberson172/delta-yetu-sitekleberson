@@ -8,29 +8,62 @@ import {
 } from '@/components/site-content';
 import { ProjectDialog } from '@/components/project-dialog';
 import { projects } from '@/data/site';
+import { services } from '@/data/services';
 
 export default function ProjectsPage() {
   const [, navigate] = useLocation();
   const search = useSearch();
-  const [category, setCategory] = useState('Todos');
   const [locationFilter, setLocationFilter] = useState('Todas as Localizações');
   const returnFocusRef = useRef<HTMLElement | null>(null);
-  const selectedSlug = new URLSearchParams(search).get('projeto');
+  const params = new URLSearchParams(search);
+  const requestedCategory = params.get('categoria') ?? '';
+  const filterCategories = [
+    { slug: '', label: 'Todos' },
+    ...services
+      .filter((service) =>
+        service.projectCategory &&
+        projects.some((project) => project.category === service.projectCategory),
+      )
+      .map((service) => ({
+        slug: service.projectCategory as string,
+        label: service.filterLabel,
+      })),
+  ];
+  const activeCategory = filterCategories.some((item) => item.slug === requestedCategory)
+    ? requestedCategory
+    : '';
+  const selectedSlug = params.get('projeto');
   const selected = projects.find((project) => project.slug === selectedSlug) ?? null;
-  const categories = ['Todos', 'Arquitectura', 'Interiores', 'Hospitalidade', 'Residencial'];
   const filtered = projects.filter(
     (project) =>
-      (category === 'Todos' || project.type === category) &&
+      (!activeCategory || project.category === activeCategory) &&
       (locationFilter === 'Todas as Localizações' || project.place.includes(locationFilter)),
   );
-  const closeProject = useCallback(() => navigate('/projetos'), [navigate]);
+  const closeProject = useCallback(() => {
+    const nextParams = new URLSearchParams(search);
+    nextParams.delete('projeto');
+    const query = nextParams.toString();
+    navigate(query ? `/projetos?${query}` : '/projetos');
+  }, [navigate, search]);
   const openProject = useCallback((project: (typeof projects)[number], trigger: HTMLElement) => {
     returnFocusRef.current = trigger;
-    navigate(`/projetos?projeto=${encodeURIComponent(project.slug)}`);
-  }, [navigate]);
+    const nextParams = new URLSearchParams(search);
+    nextParams.set('projeto', project.slug);
+    navigate(`/projetos?${nextParams.toString()}`);
+  }, [navigate, search]);
   const changeProject = useCallback((project: (typeof projects)[number]) => {
-    navigate(`/projetos?projeto=${encodeURIComponent(project.slug)}`);
-  }, [navigate]);
+    const nextParams = new URLSearchParams(search);
+    nextParams.set('projeto', project.slug);
+    navigate(`/projetos?${nextParams.toString()}`);
+  }, [navigate, search]);
+  const changeCategory = useCallback((slug: string) => {
+    const nextParams = new URLSearchParams(search);
+    nextParams.delete('projeto');
+    if (slug) nextParams.set('categoria', slug);
+    else nextParams.delete('categoria');
+    const query = nextParams.toString();
+    navigate(query ? `/projetos?${query}` : '/projetos');
+  }, [navigate, search]);
 
   useEffect(() => {
     if (!selected || returnFocusRef.current) return;
@@ -52,14 +85,16 @@ export default function ProjectsPage() {
       <section className="portfolio-section section-frame">
         <div className="portfolio-controls">
           <div className="category-filters" role="group" aria-label="Filtrar projectos por categoria">
-            {categories.map((item) => (
+            {filterCategories.map((item) => (
               <button
-                key={item}
-                className={category === item ? 'filter-active' : ''}
-                onClick={() => setCategory(item)}
-                data-testid={`button-filter-${item.toLowerCase()}`}
+                key={item.slug || 'todos'}
+                className={activeCategory === item.slug ? 'filter-active' : ''}
+                onClick={() => changeCategory(item.slug)}
+                aria-pressed={activeCategory === item.slug}
+                data-testid={`button-filter-${item.slug || 'todos'}`}
+                type="button"
               >
-                {item}
+                {item.label}
               </button>
             ))}
           </div>
@@ -93,7 +128,13 @@ export default function ProjectsPage() {
             <Compass />
             <h3>Nenhum projecto nesta selecção.</h3>
             <p>Experimente outra categoria ou localização.</p>
-            <button onClick={() => { setCategory('Todos'); setLocationFilter('Todas as Localizações'); }}>
+            <button
+              onClick={() => {
+                changeCategory('');
+                setLocationFilter('Todas as Localizações');
+              }}
+              type="button"
+            >
               Ver todos os projectos
             </button>
           </div>

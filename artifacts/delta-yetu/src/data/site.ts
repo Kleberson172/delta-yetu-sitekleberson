@@ -1,3 +1,5 @@
+import type { ProjectCategorySlug } from './services';
+
 export const phone = '+244 912 405 507';
 export const phoneLink = '+244912405507';
 export const whatsappLink = 'https://wa.me/244912405507';
@@ -19,6 +21,7 @@ export interface Project {
   slug: string;
   name: string;
   type: string;
+  category: ProjectCategorySlug;
   place: string;
   img: string;
   alt: string;
@@ -36,7 +39,8 @@ export const projects: Project[] = [
     // TESTE — nome, categoria, localização e conteúdo demonstrativo.
     slug: 'casa-mare',
     name: 'Casa Maré',
-    type: 'Arquitectura',
+    type: 'Residencial',
+    category: 'residenciais',
     place: 'Maputo, Moçambique',
     img: '/images/portfolio/moradia-com-piscina-01.webp',
     alt: 'Moradia contemporânea com piscina lateral, relvado e jardim tropical.',
@@ -78,6 +82,7 @@ export const projects: Project[] = [
     slug: 'villa-sereno',
     name: 'Villa Sereno',
     type: 'Residencial',
+    category: 'residenciais',
     place: 'Luanda, Angola',
     img: '/images/portfolio/moradia-piscina-varanda-ensolarada.webp',
     alt: 'Fachada de dois pisos com varanda envidraçada, detalhe em tijolo e pátio com piscina.',
@@ -97,6 +102,7 @@ export const projects: Project[] = [
     slug: 'casa-baia',
     name: 'Casa Baía',
     type: 'Residencial',
+    category: 'residenciais',
     place: 'Maputo, Moçambique',
     img: '/images/portfolio/moradia-madeira-palmeiras-01.webp',
     alt: 'Moradia de dois pisos com painéis de madeira, varandas e palmeiras.',
@@ -116,6 +122,7 @@ export const projects: Project[] = [
     slug: 'casa-kiela',
     name: 'Casa Kiela',
     type: 'Residencial',
+    category: 'residenciais',
     place: 'Luanda, Angola',
     img: '/images/portfolio/moradia-rooftop-carros-01.webp',
     alt: 'Moradia contemporânea com terraço pergolado, revestimento em madeira e carros à entrada.',
@@ -135,6 +142,7 @@ export const projects: Project[] = [
     slug: 'residencia-nsombo',
     name: 'Residência N’sombo',
     type: 'Residencial',
+    category: 'residenciais',
     place: 'Luanda, Angola',
     img: '/images/portfolio/fachada-varanda-jardim.webp',
     alt: 'Fachada residencial com varanda envidraçada, tijolo aparente e jardim frontal.',
@@ -154,6 +162,7 @@ export const projects: Project[] = [
     slug: 'edificio-horizonte',
     name: 'Edifício Horizonte',
     type: 'Residencial',
+    category: 'residenciais',
     place: 'Maputo, Moçambique',
     img: '/images/portfolio/fachada-casa-branca-tijolo.webp',
     alt: 'Moradia de linhas brancas, detalhes em tijolo e jardim frontal.',
@@ -165,6 +174,90 @@ export const projects: Project[] = [
         thumbnail: '/images/portfolio/fachada-casa-branca-tijolo-800.webp',
         alt: 'Moradia de linhas brancas, detalhes em tijolo e jardim frontal.',
         caption: 'Fachada principal',
+      },
+    ],
+  },
+  {
+    // TESTE — nome, descrição e localização demonstrativos; imagem de interiores do ZIP.
+    slug: 'sala-luz-natural',
+    name: 'Sala Luz Natural',
+    type: 'Interiores',
+    category: 'interiores',
+    place: 'Luanda, Angola',
+    img: '/images/portfolio/interior-sala-luz-natural-01.webp',
+    alt: 'Sala de estar com tons neutros, luz natural e mobiliário contemporâneo.',
+    summary: 'Sala de estar serena, com luz natural, materiais suaves e mobiliário contemporâneo.',
+    description: 'Uma sala de estar concebida para combinar conforto, luz natural e materiais de tons suaves.',
+    gallery: [
+      {
+        kind: 'image',
+        src: '/images/portfolio/interior-sala-luz-natural-01.webp',
+        thumbnail: '/images/portfolio/interior-sala-luz-natural-01-800.webp',
+        alt: 'Sala de estar com tons neutros e luz natural.',
+        caption: 'Sala de estar',
+      },
+    ],
+  },
+  {
+    // TESTE — nome, descrição e localização demonstrativos; imagem de interiores do ZIP.
+    slug: 'cozinha-rattan',
+    name: 'Cozinha Rattan',
+    type: 'Interiores',
+    category: 'interiores',
+    place: 'Luanda, Angola',
+    img: '/images/portfolio/interior-cozinha-madeira-rattan.webp',
+    alt: 'Cozinha contemporânea com madeira, rattan e bancada clara.',
+    summary: 'Cozinha acolhedora que combina madeira, texturas naturais e uma organização funcional.',
+    description: 'Uma cozinha contemporânea com madeira e materiais naturais, pensada para o uso diário.',
+    gallery: [
+      {
+        kind: 'image',
+        src: '/images/portfolio/interior-cozinha-madeira-rattan.webp',
+        thumbnail: '/images/portfolio/interior-cozinha-madeira-rattan-800.webp',
+        alt: 'Cozinha contemporânea com madeira e detalhes em rattan.',
+        caption: 'Cozinha e materiais naturais',
+      },
+    ],
+  },
+  {
+    // TESTE — nome, descrição e localização demonstrativos; imagem comercial do ZIP.
+    slug: 'cafe-madeira',
+    name: 'Café Madeira',
+    type: 'Comercial',
+    category: 'comerciais',
+    place: 'Luanda, Angola',
+    img: '/images/portfolio/comercial-cafe-tijolo-madeira.webp',
+    alt: 'Café acolhedor com paredes de tijolo e mobiliário de madeira.',
+    summary: 'Espaço de café com tijolo aparente, madeira e uma atmosfera acolhedora.',
+    description: 'Um espaço comercial desenhado para criar uma experiência confortável e convidativa.',
+    gallery: [
+      {
+        kind: 'image',
+        src: '/images/portfolio/comercial-cafe-tijolo-madeira.webp',
+        thumbnail: '/images/portfolio/comercial-cafe-tijolo-madeira-800.webp',
+        alt: 'Interior de café com tijolo aparente e mobiliário de madeira.',
+        caption: 'Interior do café',
+      },
+    ],
+  },
+  {
+    // TESTE — nome, descrição e localização demonstrativos; imagem comercial do ZIP.
+    slug: 'bar-z',
+    name: 'Bar Z',
+    type: 'Comercial',
+    category: 'comerciais',
+    place: 'Luanda, Angola',
+    img: '/images/portfolio/comercial-bar-z-entardecer.webp',
+    alt: 'Fachada de um bar contemporâneo ao entardecer.',
+    summary: 'Fachada comercial iluminada, concebida para se destacar no ambiente urbano.',
+    description: 'Um projecto comercial com presença urbana e iluminação pensada para o período nocturno.',
+    gallery: [
+      {
+        kind: 'image',
+        src: '/images/portfolio/comercial-bar-z-entardecer.webp',
+        thumbnail: '/images/portfolio/comercial-bar-z-entardecer-800.webp',
+        alt: 'Fachada iluminada do Bar Z ao entardecer.',
+        caption: 'Fachada ao entardecer',
       },
     ],
   },

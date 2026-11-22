@@ -39,6 +39,7 @@ const INTRO_SESSION_KEY = 'delta-yetu-home-intro-complete';
 const HomePage = lazy(() => import('@/pages/home'));
 const AboutPage = lazy(() => import('@/pages/about'));
 const ServicesPage = lazy(() => import('@/pages/services'));
+const ServiceCategoryPage = lazy(() => import('@/pages/service-category'));
 const ProjectsPage = lazy(() => import('@/pages/projects'));
 const ContactPage = lazy(() => import('@/pages/contact'));
 
@@ -95,7 +96,12 @@ function Header() {
             key={item.path}
             href={item.path}
             onClick={() => setOpen(false)}
-            className={location === item.path ? 'nav-link active' : 'nav-link'}
+            className={
+              location === item.path ||
+              (item.path === '/servicos' && location.startsWith('/servicos/'))
+                ? 'nav-link active'
+                : 'nav-link'
+            }
             data-testid={`link-nav-${item.label.toLowerCase().replaceAll(' ', '-')}`}
           >
             {item.label}
@@ -206,6 +212,7 @@ function Router({
         </Route>
         <Route path="/sobre"><AboutPage /></Route>
         <Route path="/servicos"><ServicesPage /></Route>
+        <Route path="/servicos/:slug"><ServiceCategoryPage /></Route>
         <Route path="/projetos"><ProjectsPage /></Route>
         <Route path="/contacto"><ContactPage /></Route>
         <Route component={NotFound} />

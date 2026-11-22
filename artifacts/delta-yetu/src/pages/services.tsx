@@ -1,6 +1,5 @@
 import {
   ArrowRight,
-  DraftingCompass,
   Gem,
   Handshake,
   House,
@@ -10,8 +9,10 @@ import {
   Ruler,
   Sparkles,
   Users,
+  type LucideIcon,
 } from 'lucide-react';
 import { Link } from 'wouter';
+import { services, type ServiceIconKey } from '@/data/services';
 import {
   ArrowLink,
   ConsultationBand,
@@ -19,16 +20,15 @@ import {
   SectionTitle,
 } from '@/components/site-content';
 
-export default function ServicesPage() {
-  const services = [
-    { icon: <DraftingCompass />, name: 'Arquitectura', text: 'Projectos inovadores e funcionais, com design contemporâneo e soluções adaptadas ao seu estilo de vida.', img: '/images/portfolio/fachada-casa-branca-tijolo.webp', alt: 'Fachada branca contemporânea com detalhe em tijolo.' },
-    { icon: <Layers3 />, name: 'Interiores', text: 'Design de interiores que transforma ambientes em experiências, com harmonia, conforto e personalidade.', img: '/images/portfolio/interior-sala-jantar-01.webp', alt: 'Sala de refeições integrada com sala de estar e materiais naturais.' },
-    { icon: <House />, name: 'Projectos Residenciais', text: 'Casas que inspiram, pensadas para o bem-estar da sua família, com soluções modernas e sustentáveis.', img: '/images/portfolio/patio-piscina-jardim-01.webp', alt: 'Pátio residencial com piscina e jardim tropical.' },
-    { icon: <Gem />, name: 'Projectos Comerciais', text: 'Espaços que impulsionam o seu negócio, com design estratégico, funcionalidade e identidade de marca.', img: '/images/portfolio/comercial-cafe-tijolo-madeira.webp', alt: 'Café acolhedor com paredes de tijolo e mobiliário de madeira.' },
-    { icon: <Ruler />, name: 'Projectos Industriais', text: 'Soluções robustas e eficientes para ambientes industriais, com foco em desempenho, segurança e escala.', img: '/images/portfolio/fachada-casa-seamless.webp', alt: 'Fachada contemporânea de moradia com volumes claros e jardim.' },
-    { icon: <Users />, name: 'Planeamento & Consultoria', text: 'Apoio especializado em todas as fases do seu projecto, desde a viabilidade ao acompanhamento técnico.', img: '/images/portfolio/moradia-rooftop-carros-02.webp', alt: 'Moradia contemporânea com pérgola no terraço e carros à entrada.' },
-  ];
+const serviceIcons = {
+  residential: House,
+  commercial: Gem,
+  interiors: Layers3,
+  industrial: Ruler,
+  consulting: Users,
+} satisfies Record<ServiceIconKey, LucideIcon>;
 
+export default function ServicesPage() {
   return (
     <>
       <section
@@ -55,19 +55,27 @@ export default function ServicesPage() {
           <p>Do conceito à execução, entregamos projectos que combinam beleza, funcionalidade e impacto, adaptados às necessidades de cada cliente.</p>
         </div>
         <div className="service-grid">
-          {services.map((service) => (
-            <article className="service-card" key={service.name}>
-              <img src={service.img} alt={service.alt} loading="lazy" />
-              <div>
-                <span className="service-icon">{service.icon}</span>
-                <h3>{service.name}</h3>
-                <p>{service.text}</p>
-                <Link href="/contacto" data-testid={`link-service-detail-${service.name.toLowerCase().replaceAll(' ', '-')}`}>
-                  Saiba Mais <ArrowRight size={14} />
-                </Link>
-              </div>
-            </article>
-          ))}
+          {services.map((service) => {
+            const Icon = serviceIcons[service.icon];
+            return (
+              <Link
+                href={`/servicos/${service.slug}`}
+                className="service-card"
+                key={service.slug}
+                data-testid={`link-service-card-${service.slug}`}
+              >
+                <img src={service.image} alt={service.alt} loading="lazy" />
+                <div>
+                  <span className="service-icon"><Icon /></span>
+                  <h3>{service.name}</h3>
+                  <p>{service.description}</p>
+                  <span className="service-card-cta">
+                    Saiba Mais <ArrowRight size={14} />
+                  </span>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </section>
       <section className="services-proof section-frame">

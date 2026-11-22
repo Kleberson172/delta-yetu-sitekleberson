@@ -2,15 +2,16 @@ import { useCallback, useEffect, useRef, useState, type TouchEvent } from 'react
 import {
   Check,
   Compass,
-  DraftingCompass,
   Gem,
   House,
   Layers3,
   MapPin,
   Ruler,
   Sparkles,
+  type LucideIcon,
 } from 'lucide-react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { Link } from 'wouter';
 import {
   ArrowLink,
   ConsultationBand,
@@ -19,7 +20,16 @@ import {
   SectionTitle,
 } from '@/components/site-content';
 import { projects, type Project } from '@/data/site';
+import { services, type ServiceIconKey } from '@/data/services';
 import { ProjectDialog } from '@/components/project-dialog';
+
+const serviceIcons = {
+  residential: House,
+  commercial: Gem,
+  interiors: Layers3,
+  industrial: Ruler,
+  consulting: Compass,
+} satisfies Record<ServiceIconKey, LucideIcon>;
 
 const slides = [
   {
@@ -209,14 +219,6 @@ export default function HomePage({
   }, []);
   const featuredProject = projects.find((project) => project.featured);
   const featuredImage = featuredProject?.gallery[0];
-  const services = [
-    { icon: <DraftingCompass />, name: 'Design Arquitectónico', desc: 'Projectos inovadores e funcionais.' },
-    { icon: <Layers3 />, name: 'Design de Interiores', desc: 'Beleza e conforto em harmonia.' },
-    { icon: <House />, name: 'Projectos Residenciais', desc: 'A casa que se adapta à sua vida.' },
-    { icon: <Gem />, name: 'Projectos Comerciais', desc: 'Espaços que impulsionam negócios.' },
-    { icon: <Ruler />, name: 'Projectos Industriais', desc: 'Soluções robustas e eficientes.' },
-    { icon: <Compass />, name: 'Planeamento & Consultoria', desc: 'Apoio especializado em cada etapa.' },
-  ];
 
   return (
     <>
@@ -249,19 +251,22 @@ export default function HomePage({
       <section className="home-services section-frame">
         <SectionTitle eyebrow="Os nossos serviços" title={<>Soluções completas<br />para cada espaço.</>} />
         <div className="service-strip">
-          {services.map((service) => (
-            <a
-              href="/servicos"
-              className="service-mini"
-              key={service.name}
-              data-testid={`link-service-${service.name.toLowerCase().replaceAll(' ', '-')}`}
-            >
-              <span>{service.icon}</span>
-              <strong>{service.name}</strong>
-              <small>{service.desc}</small>
-              <i><ArrowRight size={13} /></i>
-            </a>
-          ))}
+          {services.map((service) => {
+            const Icon = serviceIcons[service.icon];
+            return (
+              <Link
+                href={`/servicos/${service.slug}`}
+                className="service-mini"
+                key={service.slug}
+                data-testid={`link-service-${service.slug}`}
+              >
+                <span><Icon /></span>
+                <strong>{service.name}</strong>
+                <small>{service.shortDescription}</small>
+                <i><ArrowRight size={13} /></i>
+              </Link>
+            );
+          })}
         </div>
       </section>
       <section className="home-projects section-frame">

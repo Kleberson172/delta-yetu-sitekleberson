@@ -25,6 +25,7 @@ import {
   phoneLink,
   whatsappLink,
 } from '@/data/site';
+import { services } from '@/data/services';
 
 export default function ContactPage() {
   const [message, setMessage] = useState('');
@@ -109,12 +110,11 @@ export default function ContactPage() {
             Tipo de serviço
             <select name="service" defaultValue="" data-testid="select-service">
               <option value="" disabled>Seleccione um serviço</option>
-              <option>Arquitectura</option>
-              <option>Design de Interiores</option>
-              <option>Projecto Residencial</option>
-              <option>Projecto Comercial</option>
-              <option>Projecto Industrial</option>
-              <option>Planeamento &amp; Consultoria</option>
+              {services.map((service) => (
+                <option key={service.slug} value={service.contactLabel}>
+                  {service.contactLabel}
+                </option>
+              ))}
               <option>Outro</option>
             </select>
             {errors.service && <small className="field-error">{errors.service}</small>}

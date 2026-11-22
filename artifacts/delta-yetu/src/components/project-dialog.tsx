@@ -104,7 +104,7 @@ export function ProjectDialog({
 
   const sameCategoryProjects = useMemo(
     () => project
-      ? projects.filter((item) => item.type === project.type)
+      ? projects.filter((item) => item.category === project.category)
       : [],
     [project, projects],
   );
