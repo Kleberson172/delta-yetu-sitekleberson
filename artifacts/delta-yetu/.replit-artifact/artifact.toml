@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Delta Yetu — Pré-visualização"
+description = "Pré-visualização executável do site institucional Delta Yetu, criada a partir de uma cópia do ZIP enviado. O ZIP original permanece intacto."
+version = "1.0.0"
+id = "artifacts/delta-yetu"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23155
+
+[services.development]
+run = "pnpm --filter @workspace/delta-yetu run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/delta-yetu", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/delta-yetu/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23155"
+BASE_PATH = "/"
