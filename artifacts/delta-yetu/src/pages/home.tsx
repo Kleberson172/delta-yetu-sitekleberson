@@ -16,10 +16,10 @@ import {
   ConsultationBand,
   Eyebrow,
   ProjectCard,
-  ProjectDialog,
   SectionTitle,
 } from '@/components/site-content';
 import { projects, type Project } from '@/data/site';
+import { ProjectDialog } from '@/components/project-dialog';
 
 const slides = [
   {
@@ -201,13 +201,14 @@ export default function HomePage({
   reducedMotion: boolean;
 }) {
   const [selected, setSelected] = useState<Project | null>(null);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
   const closeProject = useCallback(() => setSelected(null), []);
-  const moveProject = useCallback((step: number) => {
-    setSelected((current) => {
-      if (!current) return current;
-      return projects[(projects.indexOf(current) + step + projects.length) % projects.length];
-    });
+  const openProject = useCallback((project: Project, trigger: HTMLElement) => {
+    returnFocusRef.current = trigger;
+    setSelected(project);
   }, []);
+  const featuredProject = projects.find((project) => project.featured);
+  const featuredImage = featuredProject?.gallery[0];
   const services = [
     { icon: <DraftingCompass />, name: 'Design Arquitectónico', desc: 'Projectos inovadores e funcionais.' },
     { icon: <Layers3 />, name: 'Design de Interiores', desc: 'Beleza e conforto em harmonia.' },
@@ -274,32 +275,45 @@ export default function HomePage({
               key={project.name}
               project={project}
               compact
-              onOpen={() => setSelected(project)}
+              onOpen={(trigger) => openProject(project, trigger)}
             />
           ))}
         </div>
       </section>
-      <section className="featured-project section-frame">
-        <div>
-          <Eyebrow>Projecto em destaque</Eyebrow>
-          <h2>Viver moderno.<br />Com elegância atemporal.</h2>
-          <p>Esta residência é um exemplo perfeito de design moderno combinado com conforto, elegância e funcionalidade.</p>
-          <ul>
-            <li><MapPin />Luanda, Angola</li>
-            <li><Ruler />Área: 1.000 m²</li>
-          </ul>
-          <ArrowLink href="/projetos">Ver Projecto</ArrowLink>
-        </div>
-        <img
-          src="/images/portfolio/patio-piscina-jardim-01.webp"
-          alt="Pátio residencial com piscina, espreguiçadeiras e vegetação tropical."
-          loading="lazy"
-        />
-      </section>
-      <ConsultationBand />
-      {selected && (
-        <ProjectDialog project={selected} onClose={closeProject} onMove={moveProject} />
+      {featuredProject && (
+        <section className="featured-project section-frame">
+          <div>
+            <Eyebrow>Projecto em destaque</Eyebrow>
+            <h2>{featuredProject.name}</h2>
+            <p>{featuredProject.description || featuredProject.summary}</p>
+            <ul>
+              <li><MapPin />{featuredProject.place}</li>
+              {featuredProject.area && <li><Ruler />Área: {featuredProject.area}</li>}
+            </ul>
+            <button
+              className="arrow-link"
+              data-testid="button-open-featured-project"
+              onClick={(event) => openProject(featuredProject, event.currentTarget)}
+              type="button"
+            >
+              Ver Projecto <span><ArrowRight size={15} /></span>
+            </button>
+          </div>
+          <img
+            src={featuredImage?.kind === 'image' ? featuredImage.src || featuredProject.img : featuredProject.img}
+            alt={featuredImage?.alt || featuredProject.alt}
+            loading="lazy"
+          />
+        </section>
       )}
+      <ConsultationBand />
+      <ProjectDialog
+        project={selected}
+        projects={projects}
+        onClose={closeProject}
+        onProjectChange={setSelected}
+        returnFocusRef={returnFocusRef}
+      />
     </>
   );
 }

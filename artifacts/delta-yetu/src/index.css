@@ -651,17 +651,6 @@ button { color: inherit; }
 .empty-projects p { color: var(--muted-cream); }
 .empty-projects button { border: 1px solid var(--gold); border-radius: 20px; background: transparent; padding: 9px 16px; cursor: pointer; }
 .empty-projects button:hover { background: var(--gold); color: var(--ink); }
-.dialog-scrim { position: fixed; inset: 0; z-index: 80; background: rgba(8,7,6,.82); display: grid; place-items: center; padding: 20px; backdrop-filter: blur(8px); overflow-y: auto; }
-.project-dialog { width: min(780px,100%); max-height: calc(100dvh - 40px); background: #1c1916; border: 1px solid var(--hairline); border-radius: 12px; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; position: relative; box-shadow: 0 25px 90px rgba(0,0,0,.55); animation: dialog-in .25s ease-out; }
-@keyframes dialog-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-.project-dialog-media { width: 100%; height: min(48vh,360px); overflow: hidden; touch-action: pan-y; cursor: grab; position: relative; }
-.project-dialog-media.is-dragging { cursor: grabbing; }
-.project-dialog-media.is-dragging img { will-change: transform; }
-.project-dialog-media > img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .24s cubic-bezier(.2,.8,.2,1); }
-.dialog-close { position: absolute; right: 13px; top: 13px; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.45); background: rgba(16,14,12,.78); cursor: pointer; }
-.dialog-content { padding: 22px 25px 24px; }
-.dialog-content h2 { font: 34px var(--serif); margin: 7px 0; }
-.dialog-content p { color: #c1b8ad; font-size: 12px; }
 
 /* Contact */
 .contact-hero { min-height: 655px; background-position: center 44%; display: grid; grid-template-columns: 1fr 420px; gap: 30px; align-items: center; padding: 36px clamp(28px,5vw,78px); }
@@ -1394,14 +1383,6 @@ a, button, select { -webkit-tap-highlight-color: transparent; }
 
 @media (max-width: 760px) {
   .tile-curtain--uncover .curtain-tile { animation-duration: .165s; }
-  .dialog-scrim { align-items: start; padding: 12px; }
-  .project-dialog { max-height: calc(100dvh - 24px); width: min(100%, 680px); }
-  .project-dialog-media { height: min(44vh, 300px); }
-  .dialog-content { padding: 19px 18px 21px; }
-}
-@media (max-width: 380px) {
-  .project-dialog-media { height: min(38vh, 245px); }
-  .dialog-content h2 { font-size: 29px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .tile-curtain--reveal .curtain-tile,
